@@ -3,6 +3,7 @@ const REPO = 'khoimr11/Showroom', BRANCH = 'main';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const CATS = [['all', 'Tất cả'], ['ghe', 'Ghế'], ['ban', 'Bàn'], ['tu', 'Tủ & kệ'], ['lavabo', 'Tủ lavabo'], ['bo', 'Bộ sân vườn']];
 const ST = { available: 'Còn hàng', reserved: 'Đã có người giữ', sold: 'Đã bán' };
+const fixSt = () => DB.items.forEach(i => { if (i.qty === 0 && i.status === 'available') i.status = 'sold'; });
 const vnd = n => (+n || 0).toLocaleString('vi-VN') + '₫';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtPhone = p => String(p).replace(/(\d{4})(\d{3})(\d+)/, '$1 $2 $3');
@@ -16,11 +17,11 @@ const S = { token: sessionStorage.getItem('sr_tok'), pw: null, dirty: new Set() 
 (async function boot() {
   try {
     const [d, a] = await Promise.all([
-      fetch('data/store.json?t=' + Date.now()).then(r => r.json()),
+      fetch(`https://api.github.com/repos/${REPO}/contents/data/store.json?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => fetch('data/store.json?t=' + Date.now()).then(r => r.json())),
       fetch('data/auth.json?t=' + Date.now()).then(r => r.json()).catch(() => null)]);
     DB = d; AUTH = a;
   } catch (e) { toast('Không tải được dữ liệu, thử tải lại trang'); }
-  list = list.filter(id => DB.items.some(i => i.id === id));
+  fixSt(); list = list.filter(id => DB.items.some(i => i.id === id && i.status === 'available'));
   if (S.token) document.body.classList.add('admin');
   heroWords(); marquee(); chips(); renderGrid(); renderInfo(); renderList(); effects();
   const h = location.hash.match(/^#sp(\d+)/); if (h) openProduct(+h[1]);
@@ -82,6 +83,7 @@ $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); renderGrid(); 
 $('#sort').onchange = e => { sort = e.target.value; renderGrid(); };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 function priceHtml(it, cls = 'price') {
+  if (it.status === 'sold') return `<span class="${cls} soldtxt">Đã bán · Hết hàng</span>`;
   if (!it.price) return `<span class="${cls} ask">Liên hệ giá</span>`;
   const off = it.oldPrice > it.price ? Math.round((1 - it.price / it.oldPrice) * 100) : 0;
   return `<div>${off ? `<div><span class="old">${vnd(it.oldPrice)}</span><span class="off">-${off}%</span></div>` : ''}<div class="${cls}">${vnd(it.price)}</div></div>`;
@@ -96,7 +98,7 @@ function renderGrid() {
     <article class="card glass reveal ${it.status}" data-id="${it.id}" style="transition-delay:${(k % 4) * 60}ms">
       <div class="ph"><img loading="lazy" src="${img(it.photos[0])}" alt="${esc(it.name)}">
         <span class="no glass">#${String(it.id).padStart(2, '0')}</span>
-        ${it.status !== 'available' ? `<span class="st ${it.status}">${ST[it.status]}</span>` : ''}
+        ${it.status === 'reserved' ? `<span class="st reserved">${ST.reserved}</span>` : ''}${it.status === 'sold' ? '<span class="soldmark">ĐÃ BÁN</span>' : ''}
         <span class="cnt glass">${it.photos.length} ảnh</span></div>
       <div class="info"><h3>${esc(it.name)}</h3><div class="s">${esc(it.sub)}</div>
         <div class="price-row">${priceHtml(it)}
@@ -129,7 +131,7 @@ function openProduct(id) {
         <button class="pill cta" ${it.status !== 'available' ? 'disabled style="opacity:.4"' : ''} onclick="toggleList(${id});openProduct(${id})">${inL ? '✓ Đã thêm — bỏ khỏi danh sách' : '+ Thêm vào danh sách đăng ký'}</button>
         <button class="pill ghost glass" onclick="share(${id})">Chia sẻ</button>
       </div>
-      <div class="pickup"><b>Nhận hàng tại showroom</b><br>${esc(s.pickupDates)}<br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)}</div>
+      <div class="pickup"><b>Nhận hàng tại showroom</b><br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)}</div>
     </div></div>`);
   history.replaceState(null, '', '#sp' + id);
   const m = $('#gmain'); let x0 = null;
@@ -168,7 +170,7 @@ function renderList() {
   const o = DB.settings.orderContact || {};
   $('#ordName').textContent = `${o.name} – ${fmtPhone(o.phone || '')}`;
   $('#callOrd').href = 'tel:' + o.phone;
-  $('#oDate').placeholder = DB.settings.pickupDates || '';
+  $('#oDate').placeholder = 'VD: sáng thứ 7';
 }
 const openDrawer = () => { renderList(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); };
 $('#btnList').onclick = $('#fab').onclick = openDrawer;
@@ -181,7 +183,7 @@ function orderMsg() {
   const o = DB.settings.orderContact;
   return `Chào ${o.name.split(' (')[0]}, mình muốn đăng ký mua hàng thanh lý tại Showroom VHG Living Furniture:\n` +
     xs.map((it, k) => `${k + 1}. #${String(it.id).padStart(2, '0')} ${it.name} – ${it.price ? vnd(it.price) : 'giá liên hệ'}`).join('\n') +
-    `\nTạm tính: ${$('#sum').textContent}\n\nHọ tên: ${name}\nSĐT: ${phone}\nDự kiến đến nhận: ${$('#oDate').value || DB.settings.pickupDates}` + ($('#oNote').value.trim() ? `\nGhi chú: ${$('#oNote').value.trim()}` : '') +
+    `\nTạm tính: ${$('#sum').textContent}\n\nHọ tên: ${name}\nSĐT: ${phone}` + ($('#oDate').value.trim() ? `\nDự kiến đến nhận: ${$('#oDate').value.trim()}` : '') + ($('#oNote').value.trim() ? `\nGhi chú: ${$('#oNote').value.trim()}` : '') +
     `\nLink: ${location.origin + location.pathname}`;
 }
 $('#sendZalo').onclick = async () => {
@@ -194,7 +196,7 @@ $('#sendSms').onclick = e => { const m = orderMsg(); if (!m) return e.preventDef
 /* ---------------- pickup info ---------------- */
 function renderInfo() {
   const s = DB.settings;
-  $('#iDates').textContent = s.pickupDates; $('#iAddr').textContent = s.address; $('#iMap').href = s.maps;
+  $('#iAddr').textContent = s.address; $('#iMap').href = s.maps;
   $('#iPay').textContent = s.payment; $('#iPayC').textContent = `Liên hệ ${s.payContact.name} · ${fmtPhone(s.payContact.phone)}`; $('#iPayC').href = 'tel:' + s.payContact.phone;
   $('#iOrd').textContent = s.orderContact.name; $('#iOrdC').textContent = `Gọi / Zalo ${fmtPhone(s.orderContact.phone)}`; $('#iOrdC').href = 'tel:' + s.orderContact.phone;
   $('#iNote').innerHTML = `<b>Lưu ý:</b> ${esc(s.pickupNote)}`;
@@ -231,11 +233,12 @@ function loginForm() {
   openSheet(`<div class="modal-body" style="max-width:440px;margin:auto">
     <h3>Đăng nhập quản trị</h3><p class="muted">Dành cho nhân viên showroom để nhập giá, cập nhật tình trạng và xuất PDF.</p>
     <div class="f"><div><label>Email</label><input class="inp" id="lE" type="email" autocomplete="username"></div>
-    <div><label>Mật khẩu</label><input class="inp" id="lP" type="password" autocomplete="current-password"></div>
+    <div><label>Mật khẩu</label><div style="position:relative"><input class="inp" id="lP" type="password" autocomplete="current-password" style="padding-right:70px"><button type="button" id="lEye" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--coral)">Hiện</button></div></div>
     <button class="btn cta" id="lGo">Đăng nhập</button><div id="lMsg" class="muted"></div></div></div>`);
-  $('#lP').onkeydown = e => e.key === 'Enter' && $('#lGo').click();
+  $('#lP').addEventListener('keydown', e => { if (e.key === 'Enter') $('#lGo').click(); });
+  $('#lEye').onclick = () => { const p = $('#lP'); p.type = p.type === 'password' ? 'text' : 'password'; };
   $('#lGo').onclick = async () => {
-    const e = $('#lE').value.trim().toLowerCase(), p = $('#lP').value;
+    const e = $('#lE').value.trim().toLowerCase(), p = $('#lP').value.trim();
     if (!AUTH) return $('#lMsg').textContent = 'Chưa có cấu hình tài khoản.';
     $('#lMsg').textContent = 'Đang kiểm tra…';
     const h = await kdf(e + '|' + p, AUTH.salt, AUTH.iter);
@@ -299,7 +302,7 @@ async function saveStore() {
   try {
     DB.updated = new Date().toISOString();
     await putFile('data/store.json', JSON.stringify(DB, null, 1), `Cập nhật giá/tình trạng (${S.dirty.size || 'cài đặt'})`);
-    S.dirty.clear(); toast('Đã lưu ✓ Trang công khai cập nhật sau ~1 phút'); renderGrid(); renderInfo(); renderList(); chips(); heroWords();
+    fixSt(); S.dirty.clear(); toast('Đã lưu ✓ Trang công khai cập nhật sau ~1 phút'); renderGrid(); renderInfo(); renderList(); chips(); heroWords();
     $$('#sheet tr.dirty').forEach(t => t.classList.remove('dirty')); if ($('#dCount')) $('#dCount').textContent = '';
   } catch (e) {
     if (/401|403/.test(e.message)) toast('Token hết hạn hoặc không đủ quyền — đăng nhập lại'); else toast('Lưu lỗi: ' + e.message);
@@ -310,7 +313,7 @@ addEventListener('beforeunload', e => { if (S.dirty.size) { e.preventDefault(); 
 
 /* settings */
 $('#aSettings').onclick = () => {
-  const s = DB.settings, F = [['pickupDates', 'Thời gian nhận hàng & đóng gói'], ['address', 'Địa điểm'], ['maps', 'Link Google Maps'], ['payment', 'Hình thức thanh toán'], ['pickupNote', 'Lưu ý nhận hàng']];
+  const s = DB.settings, F = [['address', 'Địa điểm'], ['maps', 'Link Google Maps'], ['payment', 'Hình thức thanh toán'], ['pickupNote', 'Lưu ý nhận hàng']];
   openSheet(`<div class="modal-body" style="max-width:640px;margin:auto"><h3>Thông tin nhận hàng</h3><div class="f">
     ${F.map(([k, l]) => `<div><label>${l}</label>${k === 'pickupNote' ? `<textarea class="inp" rows="3" data-s="${k}">${esc(s[k])}</textarea>` : `<input class="inp" data-s="${k}" value="${esc(s[k])}">`}</div>`).join('')}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>Liên hệ thanh toán</label><input class="inp" data-p="payContact.name" value="${esc(s.payContact.name)}"></div><div><label>SĐT</label><input class="inp" data-p="payContact.phone" value="${esc(s.payContact.phone)}"></div>
@@ -356,7 +359,7 @@ $('#aPdf').onclick = async () => {
     <div class="pp"><span>${ST[it.status]} · SL ${it.qty}${it.oldPrice ? ` · <s>${vnd(it.oldPrice)}</s>` : ''}</span><b>${it.price ? vnd(it.price) : 'Liên hệ'}</b></div></div>`;
   const pages = []; for (let i = 0; i < items.length; i += 4) pages.push(`<div class="ppage">${items.slice(i, i + 4).map(card).join('')}</div>`);
   $('#print').innerHTML = `<div class="pcover"><img class="lg" src="assets/logo.png"><h1>Thanh lý<br>hàng trưng bày</h1>
-    <p>${items.length} sản phẩm · cập nhật ${new Date().toLocaleDateString('vi-VN')}<br>Nhận hàng: ${esc(s.pickupDates)}<br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)} – ${esc(s.payContact.name)} ${fmtPhone(s.payContact.phone)}<br>Hỗ trợ đặt hàng: ${esc(s.orderContact.name)} ${fmtPhone(s.orderContact.phone)}<br>${location.origin + location.pathname}</p></div>` + pages.join('');
+    <p>${items.length} sản phẩm · cập nhật ${new Date().toLocaleDateString('vi-VN')}<br>Nhận hàng tại: ${esc(s.address)}<br>Thanh toán: ${esc(s.payment)} – ${esc(s.payContact.name)} ${fmtPhone(s.payContact.phone)}<br>Hỗ trợ đặt hàng: ${esc(s.orderContact.name)} ${fmtPhone(s.orderContact.phone)}<br>${location.origin + location.pathname}</p></div>` + pages.join('');
   toast('Đang chuẩn bị PDF…');
   await Promise.all($$('#print img').map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   setTimeout(() => window.print(), 200);
