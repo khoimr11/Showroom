@@ -361,9 +361,9 @@
   },
   {
    "id": 22,
-   "name": "Tủ lavabo gỗ bo cong (chưa mặt đá)",
-   "sub": "Thiết kế bo tròn mềm mại · Vân gỗ sáng",
-   "cat": "lavabo",
+   "name": "Thân tủ gỗ bo cong cửa khía (chưa có mặt tủ)",
+   "sub": "Bo tròn mềm mại · Vân gỗ sáng · Tự chọn mặt đá/gỗ",
+   "cat": "tu",
    "photos": [
     "073",
     "072",
@@ -377,9 +377,9 @@
   },
   {
    "id": 23,
-   "name": "Tủ lavabo trắng 3 hộc kéo",
+   "name": "Thân tủ trắng 3 hộc kéo (chưa có mặt tủ)",
    "sub": "Cửa khía sọc · Tay nắm vàng đồng",
-   "cat": "lavabo",
+   "cat": "tu",
    "photos": [
     "075",
     "074"
@@ -392,9 +392,9 @@
   },
   {
    "id": 24,
-   "name": "Tủ lavabo xám cửa xương cá",
-   "sub": "Họa tiết xương cá · Tay nắm vàng đồng",
-   "cat": "lavabo",
+   "name": "Thân tủ xám cửa xương cá (chưa có mặt tủ)",
+   "sub": "Họa tiết xương cá · 3 hộc kéo · Tay nắm vàng đồng",
+   "cat": "tu",
    "photos": [
     "077",
     "076"
@@ -407,9 +407,9 @@
   },
   {
    "id": 25,
-   "name": "Tủ lavabo gỗ sồi mặt đá",
-   "sub": "Mặt đá vân mây · Cửa lượn sóng cổ điển",
-   "cat": "lavabo",
+   "name": "Tủ 2 cánh gỗ sồi mặt đá",
+   "sub": "Mặt đá vân mây · Cửa lượn sóng cổ điển · Có kệ dưới",
+   "cat": "tu",
    "photos": [
     "081",
     "078",
@@ -424,9 +424,9 @@
   },
   {
    "id": 26,
-   "name": "Tủ lavabo mặt đá 1 hộc kéo",
-   "sub": "Gỗ sồi · Mặt đá trắng sang trọng",
-   "cat": "lavabo",
+   "name": "Tủ 1 hộc kéo gỗ sồi mặt đá",
+   "sub": "Mặt đá trắng · Hộc kéo khía sóng · Kệ mở bên dưới",
+   "cat": "tu",
    "photos": [
     "086",
     "083",
@@ -569,9 +569,9 @@
   },
   {
    "id": 34,
-   "name": "Tủ lavabo gỗ nan (chưa mặt đá)",
+   "name": "Thân tủ gỗ cửa nan (chưa có mặt tủ)",
    "sub": "Cửa nan gỗ · Phong cách Indochine",
-   "cat": "lavabo",
+   "cat": "tu",
    "photos": [
     "125",
     "124",
@@ -801,7 +801,7 @@
   {
    "id": 47,
    "name": "Tủ buffet mặt đá vân nâu cửa khía",
-   "sub": "Mặt đá emperador · 4 cánh khía sang trọng",
+   "sub": "Mặt đá vân nâu · 4 cánh khía sang trọng",
    "cat": "tu",
    "photos": [
     "190",

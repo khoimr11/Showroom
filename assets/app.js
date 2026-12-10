@@ -1,7 +1,7 @@
 /* VHG Showroom — thanh lý hàng trưng bày */
 const REPO = 'khoimr11/Showroom', BRANCH = 'main';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const CATS = [['all', 'Tất cả'], ['ghe', 'Ghế'], ['ban', 'Bàn'], ['tu', 'Tủ & kệ'], ['lavabo', 'Tủ lavabo'], ['bo', 'Bộ sân vườn']];
+const CATS = [['all', 'Tất cả'], ['ghe', 'Ghế'], ['ban', 'Bàn'], ['tu', 'Tủ & kệ'], ['bo', 'Bộ sân vườn']];
 const ST = { available: 'Còn hàng', reserved: 'Đã có người giữ', sold: 'Đã bán' };
 const fixSt = () => DB.items.forEach(i => { if (i.qty === 0 && i.status === 'available') i.status = 'sold'; });
 const vnd = n => (+n || 0).toLocaleString('vi-VN') + '₫';
@@ -47,7 +47,7 @@ function heroWords() {
   $('#sAvail').textContent = DB.items.filter(i => i.status === 'available').length;
 }
 function marquee() {
-  const w = ['Ghế bập bênh', 'Tủ lavabo', 'Bàn ăn', 'Tủ buffet', 'Bộ sân vườn', 'Ghế bar', 'Tủ đầu giường', 'Kệ TV'];
+  const w = ['Ghế bập bênh', 'Tủ ngăn kéo', 'Bàn ăn', 'Tủ buffet', 'Bộ sân vườn', 'Ghế bar', 'Tủ đầu giường', 'Kệ TV'];
   const html = w.map(x => `<span>${x}</span>`).join('');
   $('#mq').innerHTML = html + html;
 }
