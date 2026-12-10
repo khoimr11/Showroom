@@ -1,0 +1,843 @@
+{
+ "updated": "",
+ "settings": {
+  "pickupDates": "09/10 – 11/10/2026 (Thứ 7 – Chủ nhật)",
+  "address": "VHG Living Furniture Showroom – 210/22 Đường Số 11, P. Thủ Đức, TP.HCM",
+  "maps": "https://maps.app.goo.gl/pzs1V3f8Jyy22FRdA",
+  "payment": "100% tiền mặt khi nhận hàng",
+  "payContact": {
+   "name": "Hải Yến (HC)",
+   "phone": "0968642179"
+  },
+  "orderContact": {
+   "name": "Tường Vân (BD)",
+   "phone": "0907636939"
+  },
+  "pickupNote": "Sau khi đăng ký mua thành công, Anh/Chị vui lòng chủ động sắp xếp đến trực tiếp Showroom để tự kiểm tra, đóng gói sản phẩm và tự túc phương tiện/đơn vị vận chuyển."
+ },
+ "items": [
+  {
+   "id": 1,
+   "name": "Ghế ăn khung gỗ bọc da xanh rêu",
+   "sub": "Khung gỗ chắc chắn · Đệm da êm, sang trọng",
+   "cat": "ghe",
+   "photos": [
+    "002",
+    "000",
+    "001"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 2,
+   "name": "Ghế bar mây nhựa khung kim loại",
+   "sub": "Đan mây nhựa bền đẹp · Dùng trong nhà & ngoài trời",
+   "cat": "ghe",
+   "photos": [
+    "004",
+    "005",
+    "003"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 3,
+   "name": "Ghế armchair mây đan tự nhiên",
+   "sub": "Dáng hộp hiện đại · Ngồi rộng, êm",
+   "cat": "ghe",
+   "photos": [
+    "014",
+    "013",
+    "008",
+    "006",
+    "007"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 4,
+   "name": "Bàn bar mặt kính đan mây",
+   "sub": "Mặt kính cường lực · Chân trụ vững chãi",
+   "cat": "ban",
+   "photos": [
+    "010",
+    "009",
+    "011"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 5,
+   "name": "Bàn cạnh mặt gỗ thân mây đan",
+   "sub": "Dùng làm bàn trà, đôn trang trí",
+   "cat": "ban",
+   "photos": [
+    "012",
+    "046",
+    "045"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 6,
+   "name": "Ghế bập bênh gỗ nan",
+   "sub": "Gỗ tự nhiên · Thư giãn ban công, sân vườn",
+   "cat": "ghe",
+   "photos": [
+    "016",
+    "015",
+    "017"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 7,
+   "name": "Ghế bar đan dây dù màu đen",
+   "sub": "Khung thép sơn tĩnh điện · Dây dù bền màu",
+   "cat": "ghe",
+   "photos": [
+    "021",
+    "018",
+    "020",
+    "019"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 8,
+   "name": "Ghế ăn đan dây dù vàng / xám",
+   "sub": "Gọn nhẹ · Màu sắc tươi trẻ",
+   "cat": "ghe",
+   "photos": [
+    "024",
+    "022",
+    "023"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 9,
+   "name": "Ghế bành gỗ nan tay vịn rộng",
+   "sub": "Gỗ tự nhiên · Phong cách resort",
+   "cat": "ghe",
+   "photos": [
+    "026",
+    "025",
+    "027"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 10,
+   "name": "Bàn trà mặt kính chân đan dây",
+   "sub": "Nhỏ gọn · Hợp góc cà phê, ban công",
+   "cat": "ban",
+   "photos": [
+    "028"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 11,
+   "name": "Ghế bập bênh đan dây kèm nệm",
+   "sub": "Lưng đan dây thủ công · Nệm êm ái",
+   "cat": "ghe",
+   "photos": [
+    "033",
+    "031",
+    "035",
+    "029",
+    "030",
+    "032",
+    "034"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 12,
+   "name": "Ghế bar gỗ đan dây",
+   "sub": "Gỗ tự nhiên · Mặt ngồi đan dây thủ công",
+   "cat": "ghe",
+   "photos": [
+    "037",
+    "036"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 13,
+   "name": "Ghế đan dây phối vàng kèm nệm",
+   "sub": "Nệm dày êm · Màu phối trẻ trung",
+   "cat": "ghe",
+   "photos": [
+    "038",
+    "042",
+    "039",
+    "040",
+    "041"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 14,
+   "name": "Bàn cạnh mặt gỗ chân đan dây phối vàng",
+   "sub": "Mặt gỗ nan · Hợp đặt cạnh sofa, ghế thư giãn",
+   "cat": "ban",
+   "photos": [
+    "044",
+    "043"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 15,
+   "name": "Ghế bành mây đan tự nhiên",
+   "sub": "Lưng cong ôm người · Chân gỗ",
+   "cat": "ghe",
+   "photos": [
+    "048",
+    "047",
+    "049"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 16,
+   "name": "Bàn cạnh mặt gỗ chân đan dây xám",
+   "sub": "Mặt gỗ nan · Thân đan dây hiện đại",
+   "cat": "ban",
+   "photos": [
+    "050",
+    "051"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 17,
+   "name": "Bàn ăn tròn mặt gỗ chân trụ",
+   "sub": "Chân trụ nan gỗ độc đáo · Hợp bàn ăn 4 người",
+   "cat": "ban",
+   "photos": [
+    "053",
+    "052"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 18,
+   "name": "Tủ đầu giường 1 hộc kéo màu xám",
+   "sub": "Phong cách cổ điển · Có kệ để đồ",
+   "cat": "tu",
+   "photos": [
+    "058",
+    "056",
+    "055",
+    "057",
+    "054"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 19,
+   "name": "Bàn console 2 hộc kéo màu xám",
+   "sub": "Dùng làm bàn trang trí, bàn làm việc",
+   "cat": "ban",
+   "photos": [
+    "063",
+    "061",
+    "060",
+    "062",
+    "059"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 20,
+   "name": "Bàn console mặt đá chân gỗ",
+   "sub": "Mặt đá vân mây · Chân gỗ tối màu",
+   "cat": "ban",
+   "photos": [
+    "066",
+    "065",
+    "064"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 21,
+   "name": "Bàn tròn mặt đá chân gỗ khía",
+   "sub": "Mặt đá vân mây · Chân trụ gỗ khía",
+   "cat": "ban",
+   "photos": [
+    "070",
+    "068",
+    "067",
+    "069"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 22,
+   "name": "Tủ lavabo gỗ bo cong (chưa mặt đá)",
+   "sub": "Thiết kế bo tròn mềm mại · Vân gỗ sáng",
+   "cat": "lavabo",
+   "photos": [
+    "073",
+    "072",
+    "071"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 23,
+   "name": "Tủ lavabo trắng 3 hộc kéo",
+   "sub": "Cửa khía sọc · Tay nắm vàng đồng",
+   "cat": "lavabo",
+   "photos": [
+    "075",
+    "074"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 24,
+   "name": "Tủ lavabo xám cửa xương cá",
+   "sub": "Họa tiết xương cá · Tay nắm vàng đồng",
+   "cat": "lavabo",
+   "photos": [
+    "077",
+    "076"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 25,
+   "name": "Tủ lavabo gỗ sồi mặt đá",
+   "sub": "Mặt đá vân mây · Cửa lượn sóng cổ điển",
+   "cat": "lavabo",
+   "photos": [
+    "081",
+    "078",
+    "080",
+    "079"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 26,
+   "name": "Tủ lavabo mặt đá 1 hộc kéo",
+   "sub": "Gỗ sồi · Mặt đá trắng sang trọng",
+   "cat": "lavabo",
+   "photos": [
+    "086",
+    "083",
+    "082",
+    "084",
+    "085"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 27,
+   "name": "Kệ đẩy 3 tầng khung gỗ",
+   "sub": "Gọn gàng · Có bánh xe di chuyển",
+   "cat": "tu",
+   "photos": [
+    "089",
+    "087",
+    "088"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 28,
+   "name": "Tủ buffet xanh navy",
+   "sub": "Cửa khía sọc · Màu xanh navy cá tính",
+   "cat": "tu",
+   "photos": [
+    "093",
+    "091",
+    "092",
+    "090"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 29,
+   "name": "Tủ 5 ngăn kéo gỗ sồi",
+   "sub": "Gỗ sồi vân đẹp · Chứa đồ cực rộng",
+   "cat": "tu",
+   "photos": [
+    "099",
+    "094",
+    "098",
+    "095",
+    "096",
+    "097"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 30,
+   "name": "Tủ 3 ngăn kéo gỗ sồi",
+   "sub": "Nhỏ gọn · Hợp làm tủ đầu giường",
+   "cat": "tu",
+   "photos": [
+    "104",
+    "101",
+    "100",
+    "102",
+    "103"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 31,
+   "name": "Tủ đầu giường gỗ nâu mặt đá",
+   "sub": "Mặt đá vân mây · 2 hộc kéo + kệ mở",
+   "cat": "tu",
+   "photos": [
+    "109",
+    "106",
+    "105",
+    "107",
+    "108"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 32,
+   "name": "Tủ mặt đá xanh mint",
+   "sub": "Màu mint nhẹ nhàng · 2 hộc kéo + kệ",
+   "cat": "tu",
+   "photos": [
+    "111",
+    "110",
+    "113",
+    "112",
+    "114"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 33,
+   "name": "Tủ trắng mặt đá 1 hộc 1 cánh",
+   "sub": "Mặt đá vân mây · Hợp phòng tắm, phòng ngủ",
+   "cat": "tu",
+   "photos": [
+    "118",
+    "115",
+    "121",
+    "116",
+    "117",
+    "119",
+    "120",
+    "122"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 34,
+   "name": "Tủ lavabo gỗ nan (chưa mặt đá)",
+   "sub": "Cửa nan gỗ · Phong cách Indochine",
+   "cat": "lavabo",
+   "photos": [
+    "125",
+    "124",
+    "123"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 35,
+   "name": "Tủ 3 ngăn kéo xám mặt gỗ",
+   "sub": "Mặt gỗ sồi · Thân xám nhẹ nhàng",
+   "cat": "tu",
+   "photos": [
+    "130",
+    "127",
+    "126",
+    "128",
+    "129"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 36,
+   "name": "Tủ 2 ngăn kéo gỗ nâu",
+   "sub": "Gỗ nâu ấm · Ngăn kéo sâu",
+   "cat": "tu",
+   "photos": [
+    "135",
+    "131",
+    "133",
+    "132",
+    "134"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 37,
+   "name": "Tủ đầu giường mặt đá thân gỗ khía",
+   "sub": "Mặt đá vân mây · Hộc kéo gỗ khía",
+   "cat": "tu",
+   "photos": [
+    "140",
+    "137",
+    "136",
+    "138",
+    "139"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 38,
+   "name": "Tủ đầu giường gỗ khía",
+   "sub": "Gỗ sồi sáng · Hộc kéo + kệ mở",
+   "cat": "tu",
+   "photos": [
+    "144",
+    "141",
+    "143",
+    "142"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 39,
+   "name": "Tủ đầu giường đen 2 ngăn kéo",
+   "sub": "Bo cong hiện đại · Tay nắm kim loại",
+   "cat": "tu",
+   "photos": [
+    "148",
+    "145",
+    "147",
+    "146"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 40,
+   "name": "Tủ đen 2 cánh chân trụ tròn",
+   "sub": "Thiết kế tối giản · Có trầy xước nhẹ (xem ảnh)",
+   "cat": "tu",
+   "photos": [
+    "157",
+    "155",
+    "151",
+    "150",
+    "152",
+    "153",
+    "154",
+    "156",
+    "149"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 41,
+   "name": "Bàn ăn gỗ viền khía",
+   "sub": "Mặt gỗ sáng · Viền khía tinh tế · Chân thon",
+   "cat": "ban",
+   "photos": [
+    "161",
+    "158",
+    "159",
+    "160",
+    "162",
+    "163"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 42,
+   "name": "Bộ ghế bành dây dù + bàn tròn gỗ",
+   "sub": "Ghế tròn ôm người · Nệm êm",
+   "cat": "bo",
+   "photos": [
+    "166",
+    "165",
+    "164"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 43,
+   "name": "Tủ mặt đá thân gỗ khía bo cong",
+   "sub": "Mặt đá trắng · Thân gỗ khía bo tròn",
+   "cat": "tu",
+   "photos": [
+    "167"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 44,
+   "name": "Bộ 2 ghế đan dây kèm nệm + bàn trà",
+   "sub": "Trọn bộ sân vườn / ban công",
+   "cat": "bo",
+   "photos": [
+    "175",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 45,
+   "name": "Bộ 2 ghế bành dây dù + bàn kính",
+   "sub": "Dây dù đan tay · Nệm êm",
+   "cat": "bo",
+   "photos": [
+    "179",
+    "177",
+    "176",
+    "178"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 46,
+   "name": "Tủ 2 cánh trắng mặt đá",
+   "sub": "Mặt đá vân mây · Có kệ dưới",
+   "cat": "tu",
+   "photos": [
+    "184",
+    "181",
+    "183",
+    "180",
+    "182"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 47,
+   "name": "Tủ buffet mặt đá vân nâu cửa khía",
+   "sub": "Mặt đá emperador · 4 cánh khía sang trọng",
+   "cat": "tu",
+   "photos": [
+    "190",
+    "186",
+    "189",
+    "185",
+    "187",
+    "188"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  },
+  {
+   "id": 48,
+   "name": "Kệ TV góc mặt gỗ",
+   "sub": "Tiết kiệm diện tích góc phòng · 2 cánh tủ",
+   "cat": "tu",
+   "photos": [
+    "198",
+    "194",
+    "196",
+    "191",
+    "192",
+    "193",
+    "195",
+    "197"
+   ],
+   "price": 0,
+   "oldPrice": 0,
+   "qty": 1,
+   "status": "available",
+   "note": ""
+  }
+ ]
+}
