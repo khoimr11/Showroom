@@ -7,13 +7,16 @@
 <meta name="description" content="48+ mẫu bàn, ghế, tủ, kệ trưng bày giá thanh lý tại Showroom VHG Living Furniture, Thủ Đức. Xem, đăng ký và nhận hàng trực tiếp.">
 <meta property="og:title" content="Thanh lý hàng trưng bày · VHG Living Furniture">
 <meta property="og:description" content="48+ mẫu bàn · ghế · tủ · kệ giá thanh lý. Nhận hàng tại showroom Thủ Đức.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://khoimr11.github.io/Showroom/img/og.jpg">
+<meta property="og:url" content="https://khoimr11.github.io/Showroom/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1e2a20">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=5">
 </head>
 <body>
 <div class="mesh"><i></i><i></i><i></i><i></i></div>
@@ -23,8 +26,8 @@
   <a class="l" href="#products">Sản phẩm</a>
   <a class="l" href="#how">Cách mua</a>
   <a class="l" href="#pickup">Nhận hàng</a>
-  <button class="icon-btn" id="btnLogin" title="Quản trị"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-  <button class="pill cta" id="btnList">Đăng ký <span class="badge" id="cnt">0</span></button>
+  <button class="icon-btn" id="btnLogin" title="Quản trị" aria-label="Đăng nhập quản trị"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+  <button class="pill cta" id="btnList" aria-label="Danh sách đăng ký">Đăng ký <span class="badge" id="cnt">0</span></button>
 </nav>
 
 <!-- HERO -->
@@ -92,7 +95,7 @@
       <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Tìm sản phẩm…"></label>
       <select class="sort" id="sort"><option value="">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option><option value="avail">Còn hàng trước</option></select>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div><div class="card glass skel"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div></div>
   </div>
 </section>
 
@@ -112,7 +115,7 @@
   </div>
 </section>
 
-<footer><div class="wrap">© VHG Living Furniture · Showroom Thủ Đức · Giá và tình trạng hàng được cập nhật trực tiếp <span id="upd"></span></div></footer>
+<footer class="site"><div class="wrap fgrid"><div><img src="assets/logo.png" alt="VHG Living Furniture" style="height:44px;filter:brightness(1.6) saturate(.6)"><p style="margin-top:12px">Thanh lý hàng trưng bày · Showroom Thủ Đức</p><p style="margin-top:6px;font-size:13px">Giá và tình trạng được cập nhật trực tiếp <span id="upd"></span></p></div><div id="fContact"></div><div><a class="pill ghost" href="#top" style="background:rgba(230,235,225,.1);color:#e6ebe1">↑ Lên đầu trang</a></div></div></footer>
 
 <button class="fab pill cta" id="fab">Danh sách đăng ký · <span id="cnt2">0</span></button>
 
@@ -132,6 +135,7 @@
       <div><label>Ngày dự kiến đến nhận</label><input class="inp" id="oDate"></div>
       <div><label>Ghi chú</label><textarea class="inp" id="oNote" rows="2"></textarea></div>
       <p class="hint">Bấm “Gửi qua Zalo”: tin nhắn đăng ký được sao chép sẵn, chỉ cần dán (Ctrl+V / giữ để dán) vào khung chat với <b id="ordName"></b>. Đơn được xác nhận khi bộ phận đặt hàng phản hồi.</p>
+      <details id="msgBox" style="margin:6px 0 10px"><summary class="muted" style="cursor:pointer">Xem / sao chép lại tin nhắn</summary><textarea class="inp" id="msgPrev" rows="7" readonly style="margin-top:8px;font-size:13px"></textarea></details>
     </div>
   </div>
   <footer>
@@ -159,6 +163,6 @@
 <div id="print"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-<script src="assets/app.js?v=4" defer></script>
+<script src="assets/app.js?v=5" defer></script>
 </body>
 </html>

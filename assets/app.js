@@ -17,14 +17,15 @@ const S = { token: sessionStorage.getItem('sr_tok'), pw: null, dirty: new Set() 
 (async function boot() {
   try {
     const [d, a] = await Promise.all([
-      fetch(`https://api.github.com/repos/${REPO}/contents/data/store.json?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => fetch('data/store.json?t=' + Date.now()).then(r => r.json())),
+      fetch('data/store.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()),
       fetch('data/auth.json?t=' + Date.now()).then(r => r.json()).catch(() => null)]);
     DB = d; AUTH = a;
   } catch (e) { toast('Không tải được dữ liệu, thử tải lại trang'); }
   fixSt(); list = list.filter(id => DB.items.some(i => i.id === id && i.status === 'available'));
   if (S.token) document.body.classList.add('admin');
   heroWords(); marquee(); chips(); renderGrid(); renderInfo(); renderList(); effects();
-  const h = location.hash.match(/^#sp(\d+)/); if (h) openProduct(+h[1]);
+  if (S.token) freshAdminData();
+  const h = location.hash.match(/^#sp(\d+)/); if (h) { history.replaceState(null, '', location.pathname); openProduct(+h[1]); }
 })();
 
 /* ---------------- hero / effects ---------------- */
@@ -90,10 +91,10 @@ function priceHtml(it, cls = 'price') {
 }
 function renderGrid() {
   let xs = DB.items.filter(i => (cat === 'all' || i.cat === cat) && (!q || norm(i.name + ' ' + i.sub + ' #' + i.id).includes(norm(q))));
-  const pr = i => i.price || 1e12;
+  const pr = i => i.price || 1e12, rank = { available: 0, reserved: 1, sold: 2 };
+  xs.sort((a, b) => rank[a.status] - rank[b.status] || a.id - b.id);
   if (sort === 'asc') xs.sort((a, b) => pr(a) - pr(b));
   if (sort === 'desc') xs.sort((a, b) => (b.price || 0) - (a.price || 0));
-  if (sort === 'avail') xs.sort((a, b) => (a.status !== 'available') - (b.status !== 'available'));
   $('#grid').innerHTML = xs.length ? xs.map((it, k) => `
     <article class="card glass reveal ${it.status}" data-id="${it.id}" style="transition-delay:${(k % 4) * 60}ms">
       <div class="ph"><img loading="lazy" src="${img(it.photos[0])}" alt="${esc(it.name)}">
@@ -104,6 +105,7 @@ function renderGrid() {
         <div class="price-row">${priceHtml(it)}
           <button class="add ${list.includes(it.id) ? 'in' : ''}" data-add="${it.id}" ${it.status !== 'available' ? 'disabled' : ''} title="Thêm vào danh sách đăng ký">${list.includes(it.id) ? '✓' : '+'}</button></div></div>
     </article>`).join('') : '<p class="empty">Không tìm thấy sản phẩm phù hợp.</p>';
+  $$('#grid .card').forEach(c => { c.addEventListener('transitionend', () => c.style.transitionDelay = '', { once: true }); c.onmousemove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }; });
   $$('#grid .card').forEach(c => c.onclick = e => { const a = e.target.closest('[data-add]'); if (a) { e.stopPropagation(); toggleList(+a.dataset.add); } else openProduct(+c.dataset.id); });
   observeReveal();
 }
@@ -111,7 +113,10 @@ function renderGrid() {
 /* ---------------- product sheet ---------------- */
 let gi = 0;
 function openSheet(html) { $('#sheet').innerHTML = `<button class="icon-btn x glass" data-close>✕</button>` + html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow = 'hidden'; }
-function closeAll() { $('#sheet').classList.remove('on'); $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; if (location.hash.startsWith('#sp')) history.replaceState(null, '', location.pathname); }
+function hideAll() { $('#sheet').classList.remove('on'); $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#zoom').classList.remove('on'); document.body.style.overflow = ''; }
+function closeAll() { if (history.state && history.state.ov) history.back(); else { hideAll(); if (location.hash.startsWith('#sp')) history.replaceState(null, '', location.pathname); } }
+function pushOv(hash) { if (history.state && history.state.ov) history.replaceState({ ov: 1 }, '', hash || location.pathname); else history.pushState({ ov: 1 }, '', hash || location.pathname); }
+addEventListener('popstate', () => { if ($('#zoom.on')) { $('#zoom').classList.remove('on'); history.pushState({ ov: 1 }, '', location.href); return; } hideAll(); });
 $('#scrim').onclick = closeAll;
 document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#zoom.on')) return $('#zoom').classList.remove('on'); closeAll(); } if ($('#sheet.on .gal')) { if (e.key === 'ArrowRight') gal(1); if (e.key === 'ArrowLeft') gal(-1); } });
@@ -128,12 +133,15 @@ function openProduct(id) {
       ${it.note ? `<p class="hint">${esc(it.note)}</p>` : ''}
       <div style="margin-top:14px">${priceHtml(it, 'big')}</div>
       <div class="row">
-        <button class="pill cta" ${it.status !== 'available' ? 'disabled style="opacity:.4"' : ''} onclick="toggleList(${id});openProduct(${id})">${inL ? '✓ Đã thêm — bỏ khỏi danh sách' : '+ Thêm vào danh sách đăng ký'}</button>
+        <button class="pill cta" ${it.status !== 'available' ? 'disabled style="opacity:.4"' : ''} id="pdAdd" onclick="toggleList(${id});this.textContent=list.includes(${id})?'✓ Đã thêm — bỏ khỏi danh sách':'+ Thêm vào danh sách đăng ký'">${inL ? '✓ Đã thêm — bỏ khỏi danh sách' : '+ Thêm vào danh sách đăng ký'}</button>
+        ${inL || list.length ? '<button class="pill ghost glass" onclick="openDrawer()">Xem danh sách (' + list.length + ')</button>' : ''}
         <button class="pill ghost glass" onclick="share(${id})">Chia sẻ</button>
       </div>
-      <div class="pickup"><b>Nhận hàng tại showroom</b><br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)}</div>
-    </div></div>`);
-  history.replaceState(null, '', '#sp' + id);
+      <div class="pickup"><b>Nhận hàng tại showroom</b><br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)}<br>Hỗ trợ đặt hàng: <a href="tel:${s.orderContact.phone}" style="font-weight:600">${esc(s.orderContact.name)} · ${fmtPhone(s.orderContact.phone)}</a></div>
+    </div></div>
+    ${(() => { const sim = DB.items.filter(x => x.cat === it.cat && x.id !== it.id && x.status !== 'sold').slice(0, 6); return sim.length ? `<div class="sim"><h4>Cùng nhóm ${CATS.find(c => c[0] === it.cat)[1].toLowerCase()}</h4><div class="simrow">${sim.map(x => `<button class="simc" onclick="openProduct(${x.id})"><img loading="lazy" src="${img(x.photos[0])}" alt=""><span>${esc(x.name)}</span><b>${x.price ? vnd(x.price) : 'Liên hệ giá'}</b></button>`).join('')}</div></div>` : ''; })()}`);
+  $('#sheet').scrollTop = 0;
+  pushOv('#sp' + id);
   const m = $('#gmain'); let x0 = null;
   m.ontouchstart = e => x0 = e.touches[0].clientX;
   m.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) gal(dx < 0 ? 1 : -1); x0 = null; };
@@ -170,13 +178,14 @@ function renderList() {
   const xs = list.map(id => DB.items.find(i => i.id === id)).filter(Boolean);
   $('#listItems').innerHTML = xs.length ? xs.map(it => `<div class="li"><img src="${img(it.photos[0])}"><div class="t">#${String(it.id).padStart(2, '0')} ${esc(it.name)}<small>${it.price ? vnd(it.price) : 'Liên hệ giá'}</small></div><button class="icon-btn" onclick="toggleList(${it.id})">✕</button></div>`).join('')
     : '<p class="muted" style="padding:20px 4px">Chưa có sản phẩm nào. Bấm “+” trên sản phẩm để thêm.</p>';
-  $('#sum').textContent = xs.some(i => !i.price) && xs.length ? vnd(xs.reduce((a, b) => a + (b.price || 0), 0)) + ' + giá liên hệ' : vnd(xs.reduce((a, b) => a + (b.price || 0), 0));
+  const tot = xs.reduce((a, b) => a + (b.price || 0), 0), miss = xs.some(i => !i.price);
+  $('#sum').textContent = !xs.length ? '0₫' : !tot ? 'Báo giá khi liên hệ' : vnd(tot) + (miss ? ' + món liên hệ giá' : '');
   const o = DB.settings.orderContact || {};
   $('#ordName').textContent = `${o.name} – ${fmtPhone(o.phone || '')}`;
   $('#callOrd').href = 'tel:' + o.phone;
   $('#oDate').placeholder = 'VD: sáng thứ 7';
 }
-const openDrawer = () => { renderList(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); };
+const openDrawer = () => { renderList(); $('#sheet').classList.remove('on'); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); pushOv(); };
 $('#btnList').onclick = $('#fab').onclick = openDrawer;
 ['oName', 'oPhone', 'oDate', 'oNote'].forEach(k => { const el = $('#' + k); el.value = localStorage.getItem('sr_' + k) || ''; el.oninput = () => localStorage.setItem('sr_' + k, el.value); });
 function orderMsg() {
@@ -190,10 +199,12 @@ function orderMsg() {
     `\nTạm tính: ${$('#sum').textContent}\n\nHọ tên: ${name}\nSĐT: ${phone}` + ($('#oDate').value.trim() ? `\nDự kiến đến nhận: ${$('#oDate').value.trim()}` : '') + ($('#oNote').value.trim() ? `\nGhi chú: ${$('#oNote').value.trim()}` : '') +
     `\nLink: ${location.origin + location.pathname}`;
 }
-$('#sendZalo').onclick = async () => {
+function copyNow(t) { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } a.remove(); navigator.clipboard?.writeText(t).catch(() => { }); return ok; }
+$('#sendZalo').onclick = () => {
   const m = orderMsg(); if (!m) return;
-  try { await navigator.clipboard.writeText(m); toast('Đã sao chép tin nhắn — dán vào Zalo để gửi'); } catch (e) { prompt('Sao chép tin nhắn này:', m); }
-  setTimeout(() => window.open('https://zalo.me/' + DB.settings.orderContact.phone, '_blank'), 500);
+  copyNow(m); $('#msgPrev').value = m; $('#msgBox').open = true;
+  toast('Đã sao chép tin nhắn — mở Zalo và dán để gửi');
+  window.open('https://zalo.me/' + DB.settings.orderContact.phone, '_blank');
 };
 $('#sendSms').onclick = e => { const m = orderMsg(); if (!m) return e.preventDefault(); $('#sendSms').href = `sms:${DB.settings.orderContact.phone}?&body=${encodeURIComponent(m)}`; };
 
@@ -204,6 +215,7 @@ function renderInfo() {
   $('#iPay').textContent = s.payment; $('#iPayC').textContent = `Liên hệ ${s.payContact.name} · ${fmtPhone(s.payContact.phone)}`; $('#iPayC').href = 'tel:' + s.payContact.phone;
   $('#iOrd').textContent = s.orderContact.name; $('#iOrdC').textContent = `Gọi / Zalo ${fmtPhone(s.orderContact.phone)}`; $('#iOrdC').href = 'tel:' + s.orderContact.phone;
   $('#iNote').innerHTML = `<b>Lưu ý:</b> ${esc(s.pickupNote)}`;
+  $('#fContact').innerHTML = `<b>Showroom</b><p style="margin-top:8px;line-height:1.6">${esc(s.address)}<br><a href="${s.maps}" target="_blank" rel="noopener">Mở Google Maps →</a></p><p style="margin-top:8px;line-height:1.6">Đặt hàng: <a href="tel:${s.orderContact.phone}">${esc(s.orderContact.name)} · ${fmtPhone(s.orderContact.phone)}</a><br>Thanh toán: <a href="tel:${s.payContact.phone}">${esc(s.payContact.name)} · ${fmtPhone(s.payContact.phone)}</a></p>`;
   $('#upd').textContent = DB.updated ? '· cập nhật ' + new Date(DB.updated).toLocaleString('vi-VN') : '';
 }
 
@@ -273,7 +285,8 @@ function connectForm() {
     } catch (e) { $('#tkMsg').textContent = 'Lỗi: ' + e.message; }
   };
 }
-function enterAdmin() { sessionStorage.setItem('sr_tok', S.token); document.body.classList.add('admin'); closeAll(); toast('Đã vào chế độ quản trị'); }
+async function freshAdminData() { try { DB = await gh(`contents/data/store.json?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); fixSt(); chips(); renderGrid(); renderInfo(); renderList(); } catch (e) { } }
+function enterAdmin() { freshAdminData(); sessionStorage.setItem('sr_tok', S.token); document.body.classList.add('admin'); closeAll(); toast('Đã vào chế độ quản trị'); }
 $('#aOut').onclick = () => { if (S.dirty.size && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return; sessionStorage.removeItem('sr_tok'); S.token = null; document.body.classList.remove('admin'); toast('Đã đăng xuất'); };
 
 /* price table */
@@ -370,7 +383,7 @@ $('#aPdf').onclick = async () => {
 };
 
 /* Post images (canvas, no crop) */
-const CW = 1080, CH = 1350, BG = '#f6f1e9', DARK = '#1c3432', TEAL = '#2f8a80', TEAL2 = '#1f4e4a', RED = '#d6482c', GOLD = '#f0c46e', GREY = '#6e6e69';
+const CW = 1080, CH = 1350, BG = '#e6ebe1', DARK = '#1e2a20', TEAL = '#435845', TEAL2 = '#2a382c', RED = '#354734', GOLD = '#d9bf86', GREY = '#587056';
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
 function drawContain(c, im, x, y, w, h, r) {
@@ -384,10 +397,10 @@ function shadowBox(c, x, y, w, h, r) { c.save(); c.shadowColor = 'rgba(0,0,0,.22
 function fit(c, text, font, max, start, min) { let s = start; do { c.font = font.replace('#', s); } while (c.measureText(text).width > max && --s > min); return s; }
 async function postImage(it, logo) {
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; const c = cv.getContext('2d'), s = DB.settings;
-  c.fillStyle = BG; c.fillRect(0, 0, CW, CH); c.fillStyle = '#ede5d8'; c.beginPath(); c.ellipse(80, 1220, 340, 340, 0, 0, 7); c.fill();
+  c.fillStyle = BG; c.fillRect(0, 0, CW, CH); c.fillStyle = '#d6ddcd'; c.beginPath(); c.ellipse(80, 1220, 340, 340, 0, 0, 7); c.fill();
   const lh = 105, lw = logo.width * lh / logo.height; c.drawImage(logo, 40, 14, Math.min(210, lw), Math.min(210, lw) * logo.height / logo.width);
   c.font = '800 25px Montserrat'; const tag = 'THANH LÝ HÀNG TRƯNG BÀY', tw = c.measureText(tag).width;
-  c.fillStyle = RED; rr(c, CW - 40 - tw - 56, 38, tw + 56, 56, 28); c.fill(); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText(tag, CW - 40 - (tw + 56) / 2, 67);
+  c.fillStyle = TEAL; rr(c, CW - 40 - tw - 56, 38, tw + 56, 56, 28); c.fill(); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.fillText(tag, CW - 40 - (tw + 56) / 2, 67);
   const ims = await Promise.all(it.photos.slice(0, 5).map(p => loadImg(img(p, 'full'))));
   const hx = 80, hw = 920, hy = 128, hh = 690;
   shadowBox(c, hx, hy, hw, hh, 30); drawContain(c, ims[0], hx, hy, hw, hh, 30);
@@ -402,7 +415,7 @@ async function postImage(it, logo) {
   if (th.length) { const g = 12, w = (hw - 3 * g) / 4, h = w * 3 / 4; let x = hx + (hw - (th.length * w + (th.length - 1) * g)) / 2; th.forEach(im => { shadowBox(c, x, y, w, h, 16); drawContain(c, im, x, y, w, h, 16); x += w + g; }); y += h + 16; }
   c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = DARK; const ns = fit(c, it.name, '700 #px Lora', hw, 50, 34); c.fillText(it.name, hx, y + 4); y += ns + 16;
   c.fillStyle = GREY; fit(c, it.sub, '500 #px Montserrat', hw, 26, 18); c.fillText(it.sub, hx + 2, y);
-  const py = CH - 110 - 28 - 84; c.fillStyle = '#fff'; rr(c, 80, py, 920, 84, 18); c.fill(); c.strokeStyle = '#e1d8c8'; c.lineWidth = 2; c.stroke();
+  const py = CH - 110 - 28 - 84; c.fillStyle = '#fff'; rr(c, 80, py, 920, 84, 18); c.fill(); c.strokeStyle = '#c7cdbe'; c.lineWidth = 2; c.stroke();
   c.fillStyle = TEAL; rr(c, 80, py, 300, 84, [18, 0, 0, 18]); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 28px Montserrat'; c.fillText('GIÁ THANH LÝ', 230, py + 43);
   c.textAlign = 'left'; c.fillStyle = RED;
   if (it.price) { fit(c, vnd(it.price), '900 #px Montserrat', 360, 50, 30); c.fillText(vnd(it.price), 405, py + 44); if (it.oldPrice > it.price) { const pw = c.measureText(vnd(it.price)).width; c.fillStyle = GREY; c.font = '600 24px Montserrat'; const o = vnd(it.oldPrice), ox = 405 + pw + 22; c.fillText(o, ox, py + 46); c.fillRect(ox, py + 46, c.measureText(o).width, 2); } }
@@ -410,12 +423,13 @@ async function postImage(it, logo) {
   c.fillStyle = TEAL2; c.fillRect(0, CH - 110, CW, 110);
   c.fillStyle = GOLD; c.beginPath(); c.arc(63, CH - 75, 13, 0, 7); c.fill(); c.beginPath(); c.moveTo(53, CH - 68); c.lineTo(73, CH - 68); c.lineTo(63, CH - 50); c.fill(); c.fillStyle = TEAL2; c.beginPath(); c.arc(63, CH - 75, 5, 0, 7); c.fill();
   c.fillStyle = '#fff'; c.textBaseline = 'top'; c.font = '700 27px Montserrat'; c.fillText('Mua trực tiếp tại Showroom VHG Living Furniture', 100, CH - 84);
-  c.fillStyle = '#d6e6e2'; fit(c, s.address.replace(/^.*?–\s*/, '') + '  ·  Đặt hàng: ' + fmtPhone(s.orderContact.phone), '500 #px Montserrat', 940, 24, 16); c.fillText(s.address.replace(/^.*?–\s*/, '') + '  ·  Đặt hàng: ' + fmtPhone(s.orderContact.phone), 100, CH - 46);
+  c.fillStyle = '#c7cdbe'; fit(c, s.address.replace(/^.*?–\s*/, '') + '  ·  Đặt hàng: ' + fmtPhone(s.orderContact.phone), '500 #px Montserrat', 940, 24, 16); c.fillText(s.address.replace(/^.*?–\s*/, '') + '  ·  Đặt hàng: ' + fmtPhone(s.orderContact.phone), 100, CH - 46);
   return new Promise(r => cv.toBlob(r, 'image/jpeg', .9));
 }
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, ' ');
 $('#aImgs').onclick = async () => {
   if (!window.JSZip) return toast('Đang tải thư viện, thử lại sau vài giây');
+  if (!$('#canvasFonts')) { const l = document.createElement('link'); l.id = 'canvasFonts'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap&subset=vietnamese'; document.head.append(l); await new Promise(r => { l.onload = r; setTimeout(r, 4000); }); }
   await Promise.all(['800 25px Montserrat', '900 40px Montserrat', '500 20px Montserrat', '700 20px Lora'].map(f => document.fonts.load(f)));
   const logo = await loadImg('assets/logo.png'), zip = new JSZip(), items = DB.items.filter(i => i.status !== 'sold');
   for (let k = 0; k < items.length; k++) { toast(`Đang tạo ảnh ${k + 1}/${items.length}…`); zip.file(`${String(items[k].id).padStart(2, '0')} - ${slug(items[k].name)}.jpg`, await postImage(items[k], logo)); }
