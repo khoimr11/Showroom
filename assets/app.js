@@ -234,7 +234,7 @@ async function seal(text, pass) {
 }
 async function unseal(v, pass) { const k = await kdf(pass, v.salt, AUTH.iter, true); return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(v.iv) }, k, ub64(v.ct))); }
 async function gh(path, opt = {}, tok = S.token) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { ...opt, headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+  const r = await fetch(`https://api.github.com/repos/${REPO}${path ? '/' + path : ''}`, { ...opt, headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
   if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 140));
   return r.json();
 }
@@ -276,13 +276,13 @@ function connectForm() {
       <li>Expiration: chọn 1 năm → Generate → dán token vào đây</li></ol>
     <div class="f"><input class="inp" id="tk" placeholder="github_pat_…"><button class="btn cta" id="tkGo">Kết nối</button><div id="tkMsg" class="muted"></div></div></div>`);
   $('#tkGo').onclick = async () => {
-    const t = $('#tk').value.trim(); $('#tkMsg').textContent = 'Đang kiểm tra token…';
+    const t = $('#tk').value.replace(/[^\x21-\x7e]/g, ''); $('#tkMsg').textContent = 'Đang kiểm tra token…';
     try {
       const r = await gh('', {}, t); if (!r.permissions?.push) throw new Error('Token chưa có quyền ghi');
       AUTH.vault = await seal(t, S.pw);
       await putFile('data/auth.json', JSON.stringify(AUTH, null, 1), 'Admin: kết nối lưu dữ liệu', t);
       S.token = t; enterAdmin();
-    } catch (e) { $('#tkMsg').textContent = 'Lỗi: ' + e.message; }
+    } catch (e) { $('#tkMsg').textContent = /401/.test(e.message) ? 'Token không hợp lệ hoặc đã hết hạn.' : /403|404/.test(e.message) ? 'Token chưa được cấp quyền vào repo Showroom (Contents: Read and write).' : /fetch/i.test(e.message) ? 'Không kết nối được tới GitHub — kiểm tra mạng hoặc tắt chặn quảng cáo rồi thử lại.' : 'Lỗi: ' + e.message; }
   };
 }
 async function freshAdminData() { try { DB = await gh(`contents/data/store.json?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); fixSt(); chips(); renderGrid(); renderInfo(); renderList(); } catch (e) { } }
