@@ -467,8 +467,8 @@ function chat() {
   $('#chatmenu').innerHTML = `
     <a href="https://zalo.me/${o.phone}" target="_blank" rel="noopener"><span class="ci">Zalo</span><span>Chat Zalo đặt hàng<small>${esc(o.name)} · ${fmtPhone(o.phone)}</small></span></a>
     <a href="tel:${o.phone}"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>Gọi hỗ trợ đặt hàng<small>${fmtPhone(o.phone)}</small></span></a>
-    <a href="tel:${p.phone}"><span class="ci">₫</span><span>Hỏi về thanh toán<small>${esc(p.name)} · ${fmtPhone(p.phone)}</small></span></a>
-    <a href="${s.maps}" target="_blank" rel="noopener"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Chỉ đường tới showroom<small>Google Maps</small></span></a>`;
+    <a href="tel:${p.phone}"><span class="ci">₫</span><span>Hỏi về thanh toán<small>${esc(p.name)} · ${fmtPhone(p.phone)}</small></span></a>`;
+  $('#mapbtn').href = s.maps;
   $('#chatbtn').onclick = e => { e.stopPropagation(); $('#chatdock').classList.toggle('on'); };
   document.addEventListener('click', e => { if (!e.target.closest('#chatdock')) $('#chatdock').classList.remove('on'); });
 }

@@ -447,3 +447,13 @@ footer.site{background:var(--s10);color:var(--s3)}
 @media(max-width:760px){.chatdock{bottom:84px;right:16px}.chatbtn{width:54px;height:54px}}
 body.admin .chatdock{bottom:90px}
 @media print{.chatdock{display:none!important}}
+
+.mapbtn{position:relative;width:52px;height:52px;margin-right:5px;border-radius:50%;display:grid;place-items:center;color:var(--s8);
+  background:rgba(246,248,243,.75);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 26px rgba(30,42,32,.25),inset 0 1px 1px #fff;transition:transform .35s var(--ease)}
+.mapbtn:hover{transform:scale(1.08)}
+.mapbtn svg{width:24px;height:24px}
+.mapbtn .tip{position:absolute;right:62px;white-space:nowrap;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(30,42,32,.85);color:#e6ebe1;opacity:0;transform:translateX(6px);transition:all .3s var(--ease);pointer-events:none}
+.mapbtn:hover .tip{opacity:1;transform:none}
+.chatdock.on .mapbtn{display:none}
+@media(max-width:760px){.mapbtn{width:46px;height:46px;margin-right:4px}.mapbtn .tip{display:none}}
