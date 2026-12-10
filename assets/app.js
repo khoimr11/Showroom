@@ -72,7 +72,7 @@ function effects() {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 function observeReveal() { $$('.reveal:not(.in)').forEach(el => io.observe(el)); }
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200); }
-const style = document.createElement('style'); style.textContent = '.nav.dark{background:rgba(30,24,20,.38);border-color:rgba(255,255,255,.18);color:#fff}.nav.dark .icon-btn{background:rgba(255,255,255,.14)}.nav.dark a.l:hover{background:rgba(255,255,255,.12)}'; document.head.append(style);
+const style = document.createElement('style'); style.textContent = '.nav.dark{background:rgba(30,42,32,.42);border-color:rgba(255,255,255,.18);color:#fff}.nav.dark .icon-btn{background:rgba(255,255,255,.14)}.nav.dark a.l:hover{background:rgba(255,255,255,.12)}'; document.head.append(style);
 
 /* ---------------- catalog ---------------- */
 function chips() {
