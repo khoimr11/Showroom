@@ -386,3 +386,64 @@ footer.site{background:var(--s10);color:var(--s3)}
 .simc span{display:block;font-size:13px;font-weight:600;margin:8px 4px 2px;line-height:1.3;height:34px;overflow:hidden}
 .simc b{font-size:13px;color:var(--s6);margin-left:4px}
 @media(max-width:820px){.sim{padding:0 14px 24px}}
+
+/* ===== trust / about ===== */
+.trust{margin-top:16px;font-size:13px;letter-spacing:.02em;color:rgba(230,235,225,.7);display:inline-flex;gap:8px;align-items:center}
+.trust::before{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c7cdbe,#6f8a6b);box-shadow:0 0 0 3px rgba(168,182,154,.25)}
+.about{padding-bottom:0}
+.about .soft{background:linear-gradient(100deg,var(--s5),var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{border-radius:24px;padding:22px}
+.stat b{display:block;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em;background:linear-gradient(100deg,var(--s8),var(--s5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--ink2);line-height:1.45;display:block;margin-top:6px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.pillar{border-radius:24px;padding:24px;overflow:hidden}
+.pillar i{font-style:normal;font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--s3),rgba(168,182,154,0));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pillar h4{font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+.pillar p{font-size:14px;color:var(--ink2);line-height:1.55}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr}}
+
+/* ===== Showroom coverflow ===== */
+.cf-wrap{position:relative;margin-top:80px;padding:56px 0 64px;overflow:hidden}
+.cf-bg{position:absolute;inset:0;background:linear-gradient(120deg,#587056 0%,#a8b69a 30%,#dfe6b8 48%,#f1d9bf 68%,#ddd3ea 100%);background-size:180% 180%;animation:cfbg 16s ease-in-out infinite alternate}
+.cf-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;animation:float 18s var(--ease) infinite alternate}
+.cf-bg i:nth-child(1){width:34vw;height:34vw;left:-8vw;top:-10vw;background:#435845}
+.cf-bg i:nth-child(2){width:26vw;height:26vw;left:38vw;top:-12vw;background:#d6e39a;animation-duration:22s}
+.cf-bg i:nth-child(3){width:30vw;height:30vw;right:-8vw;top:-6vw;background:#f2b98a;animation-duration:26s}
+.cf-bg i:nth-child(4){width:30vw;height:30vw;right:10vw;bottom:-16vw;background:#d6cbea;animation-duration:20s}
+@keyframes cfbg{to{background-position:100% 100%}}
+.cf-bg::after{content:"";position:absolute;inset:0;background:var(--plaster);opacity:.6;mix-blend-mode:soft-light}
+.cf-head{position:relative;z-index:2;color:#fff;margin-bottom:26px}
+.cf-head h3{font-size:clamp(28px,3.4vw,44px);font-style:italic;font-weight:600;letter-spacing:-.02em;text-shadow:0 2px 20px rgba(30,42,32,.3)}
+.cf-head p{font-size:15px;opacity:.85;margin-top:4px;text-shadow:0 1px 10px rgba(30,42,32,.3)}
+.cf{position:relative;z-index:2;height:min(46vw,520px);perspective:1400px}
+.cf-item{position:absolute;left:50%;top:50%;width:min(60vw,720px);aspect-ratio:4/3;margin:0;border-radius:24px;overflow:hidden;cursor:pointer;
+  transform:translate(-50%,-50%);transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease);box-shadow:0 30px 80px rgba(30,42,32,.35);background:#e6ebe1}
+.cf-item img{width:100%;height:100%;object-fit:cover}
+.cf-item::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(160deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
+.cf-ctrl{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.cf-ctrl .icon-btn{font-size:22px;color:#fff;background:rgba(255,255,255,.22)}
+.cf-dots{display:flex;gap:8px}
+.cf-dots button{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5);transition:all .4s var(--ease)}
+.cf-dots button.on{width:26px;background:#fff}
+.cf-wrap .pill.ghost{background:rgba(255,255,255,.4);position:relative;z-index:2}
+@media(max-width:760px){.cf{height:62vw}.cf-item{width:76vw}}
+
+/* ===== floating chat (Zalo) ===== */
+.chatdock{position:fixed;right:22px;bottom:22px;z-index:65;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chatbtn{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 30% 25%,#8da282,#435845 60%,#2a382c);box-shadow:0 12px 30px rgba(30,42,32,.4),inset 0 1px 1px rgba(255,255,255,.4);transition:transform .35s var(--ease)}
+.chatbtn:hover{transform:scale(1.07)}
+.chatbtn svg{width:26px;height:26px}
+.chatbtn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(111,138,107,.55);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.chatbtn .zl{position:absolute;top:-8px;left:-14px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff;color:var(--s8);box-shadow:0 4px 12px rgba(30,42,32,.25)}
+.chatmenu{border-radius:22px;padding:8px;display:grid;gap:4px;min-width:250px;transform-origin:bottom right;transform:scale(.9) translateY(10px);opacity:0;pointer-events:none;transition:all .35s var(--ease);background:rgba(246,248,243,.85)}
+.chatdock.on .chatmenu{transform:none;opacity:1;pointer-events:auto}
+.chatmenu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-size:14px;font-weight:600}
+.chatmenu a:hover{background:rgba(111,138,107,.14)}
+.chatmenu a small{display:block;font-weight:500;color:var(--ink2);font-size:12px;margin-top:2px}
+.chatmenu .ci{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--cta);flex:none;font-size:11px;font-weight:800}
+@media(max-width:760px){.chatdock{bottom:84px;right:16px}.chatbtn{width:54px;height:54px}}
+body.admin .chatdock{bottom:90px}
+@media print{.chatdock{display:none!important}}

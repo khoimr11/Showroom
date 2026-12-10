@@ -23,7 +23,7 @@ const S = { token: sessionStorage.getItem('sr_tok'), pw: null, dirty: new Set() 
   } catch (e) { toast('Không tải được dữ liệu, thử tải lại trang'); }
   fixSt(); list = list.filter(id => DB.items.some(i => i.id === id && i.status === 'available'));
   if (S.token) document.body.classList.add('admin');
-  heroWords(); marquee(); chips(); renderGrid(); renderInfo(); renderList(); effects();
+  heroWords(); marquee(); chips(); renderGrid(); renderInfo(); renderList(); effects(); coverflow(); chat();
   if (S.token) freshAdminData();
   const h = location.hash.match(/^#sp(\d+)/); if (h) { history.replaceState(null, '', location.pathname); openProduct(+h[1]); }
 })();
@@ -215,7 +215,7 @@ function renderInfo() {
   $('#iPay').textContent = s.payment; $('#iPayC').textContent = `Liên hệ ${s.payContact.name} · ${fmtPhone(s.payContact.phone)}`; $('#iPayC').href = 'tel:' + s.payContact.phone;
   $('#iOrd').textContent = s.orderContact.name; $('#iOrdC').textContent = `Gọi / Zalo ${fmtPhone(s.orderContact.phone)}`; $('#iOrdC').href = 'tel:' + s.orderContact.phone;
   $('#iNote').innerHTML = `<b>Lưu ý:</b> ${esc(s.pickupNote)}`;
-  $('#fContact').innerHTML = `<b>Showroom</b><p style="margin-top:8px;line-height:1.6">${esc(s.address)}<br><a href="${s.maps}" target="_blank" rel="noopener">Mở Google Maps →</a></p><p style="margin-top:8px;line-height:1.6">Đặt hàng: <a href="tel:${s.orderContact.phone}">${esc(s.orderContact.name)} · ${fmtPhone(s.orderContact.phone)}</a><br>Thanh toán: <a href="tel:${s.payContact.phone}">${esc(s.payContact.name)} · ${fmtPhone(s.payContact.phone)}</a></p>`;
+  $('#fContact').innerHTML = `<b>Showroom</b><p style="margin-top:8px;line-height:1.6">${esc(s.address)}<br><a href="${s.maps}" target="_blank" rel="noopener">Mở Google Maps →</a></p><p style="margin-top:8px;line-height:1.6">Đặt hàng: <a href="tel:${s.orderContact.phone}">${esc(s.orderContact.name)} · ${fmtPhone(s.orderContact.phone)}</a><br>Thanh toán: <a href="tel:${s.payContact.phone}">${esc(s.payContact.name)} · ${fmtPhone(s.payContact.phone)}</a></p><p style="margin-top:8px;line-height:1.6">Email: <a href="mailto:contact@vhg.vn">contact@vhg.vn</a><br><a href="https://www.vhg.vn/vi/living-furniture" target="_blank" rel="noopener">Website chính thức VHG Living Furniture →</a></p>`;
   $('#upd').textContent = DB.updated ? '· cập nhật ' + new Date(DB.updated).toLocaleString('vi-VN') : '';
 }
 
@@ -435,3 +435,40 @@ $('#aImgs').onclick = async () => {
   for (let k = 0; k < items.length; k++) { toast(`Đang tạo ảnh ${k + 1}/${items.length}…`); zip.file(`${String(items[k].id).padStart(2, '0')} - ${slug(items[k].name)}.jpg`, await postImage(items[k], logo)); }
   dl(await zip.generateAsync({ type: 'blob' }), 'Anh dang ban thanh ly.zip'); toast('Đã tải ảnh đăng bài ✓');
 };
+
+/* ---------------- Showroom coverflow ---------------- */
+function coverflow() {
+  const box = $('#cf'); if (!box) return; let k = 0, timer;
+  const items = () => $$('.cf-item', box);
+  const dots = () => { const n = items().length; $('#cfDots').innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Ảnh ${i + 1}" class="${i === k ? 'on' : ''}"></button>`).join(''); $$('#cfDots button').forEach((b, i) => b.onclick = () => go(i)); };
+  const lay = () => {
+    const xs = items(), n = xs.length; if (!n) return; k = (k + n) % n; const w = innerWidth < 760 ? 46 : 58;
+    xs.forEach((el, i) => {
+      let d = i - k; if (d > n / 2) d -= n; if (d < -n / 2) d += n; const a = Math.abs(d);
+      el.style.transform = `translate(-50%,-50%) translateX(${d * w}%) translateZ(${-a * 160}px) rotateY(${-d * 18}deg) scale(${1 - a * 0.16})`;
+      el.style.opacity = a > 2 ? 0 : 1 - a * 0.28; el.style.filter = a ? `saturate(${1 - a * .25}) brightness(${1 - a * .08})` : 'none';
+      el.style.zIndex = 10 - a; el.style.pointerEvents = a > 2 ? 'none' : 'auto';
+      el.onclick = () => { if (d) go(i); else { $('#zoom img').src = el.querySelector('img').src; $('#zc').textContent = 'Showroom LF'; $('#zoom').classList.add('on'); pushOv(); } };
+    });
+    dots();
+  };
+  const go = i => { k = i; lay(); restart(); };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => { k++; lay(); }, 3800); };
+  $('#cfPrev').onclick = () => go(k - 1); $('#cfNext').onclick = () => go(k + 1);
+  box.onmouseenter = () => clearInterval(timer); box.onmouseleave = restart;
+  let x0 = null; box.ontouchstart = e => x0 = e.touches[0].clientX; box.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(k + (dx < 0 ? 1 : -1)); x0 = null; };
+  new MutationObserver(lay).observe(box, { childList: true });
+  addEventListener('resize', lay); lay(); restart();
+}
+
+/* ---------------- floating chat ---------------- */
+function chat() {
+  const s = DB.settings, o = s.orderContact, p = s.payContact;
+  $('#chatmenu').innerHTML = `
+    <a href="https://zalo.me/${o.phone}" target="_blank" rel="noopener"><span class="ci">Zalo</span><span>Chat Zalo đặt hàng<small>${esc(o.name)} · ${fmtPhone(o.phone)}</small></span></a>
+    <a href="tel:${o.phone}"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span>Gọi hỗ trợ đặt hàng<small>${fmtPhone(o.phone)}</small></span></a>
+    <a href="tel:${p.phone}"><span class="ci">₫</span><span>Hỏi về thanh toán<small>${esc(p.name)} · ${fmtPhone(p.phone)}</small></span></a>
+    <a href="${s.maps}" target="_blank" rel="noopener"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Chỉ đường tới showroom<small>Google Maps</small></span></a>`;
+  $('#chatbtn').onclick = e => { e.stopPropagation(); $('#chatdock').classList.toggle('on'); };
+  document.addEventListener('click', e => { if (!e.target.closest('#chatdock')) $('#chatdock').classList.remove('on'); });
+}
