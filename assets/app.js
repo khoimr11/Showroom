@@ -114,13 +114,13 @@ function openSheet(html) { $('#sheet').innerHTML = `<button class="icon-btn x gl
 function closeAll() { $('#sheet').classList.remove('on'); $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; if (location.hash.startsWith('#sp')) history.replaceState(null, '', location.pathname); }
 $('#scrim').onclick = closeAll;
 document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeAll(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#zoom').classList.remove('on'); closeAll(); } if ($('#sheet.on .gal')) { if (e.key === 'ArrowRight') gal(1); if (e.key === 'ArrowLeft') gal(-1); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#zoom.on')) return $('#zoom').classList.remove('on'); closeAll(); } if ($('#sheet.on .gal')) { if (e.key === 'ArrowRight') gal(1); if (e.key === 'ArrowLeft') gal(-1); } });
 function openProduct(id) {
   const it = DB.items.find(i => i.id === id); if (!it) return; gi = 0;
   const s = DB.settings, inL = list.includes(id);
   openSheet(`<div class="pd">
     <div class="gal"><div class="main" id="gmain"><img src="${img(it.photos[0], 'full')}" alt="">
-      ${it.photos.length > 1 ? '<button class="nav-b prev glass" onclick="gal(-1)">‹</button><button class="nav-b next glass" onclick="gal(1)">›</button>' : ''}</div>
+      ${it.photos.length > 1 ? '<button class="nav-b prev glass" onclick="gal(-1)">‹</button><button class="nav-b next glass" onclick="gal(1)">›</button>' : ''}<span class="zhint glass">Bấm ảnh để phóng to</span><span class="gcount glass" id="gcount">1/${it.photos.length}</span></div>
       <div class="thumbs">${it.photos.map((p, k) => `<img src="${img(p)}" class="${k ? '' : 'on'}" onclick="gal(0,${k})">`).join('')}</div></div>
     <div><span class="tag">#${String(it.id).padStart(2, '0')} · ${CATS.find(c => c[0] === it.cat)[1]}</span>
       <h2>${esc(it.name)}</h2><p class="muted">${esc(it.sub)}</p>
@@ -137,16 +137,20 @@ function openProduct(id) {
   const m = $('#gmain'); let x0 = null;
   m.ontouchstart = e => x0 = e.touches[0].clientX;
   m.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) gal(dx < 0 ? 1 : -1); x0 = null; };
-  $('#gmain img').onclick = () => { $('#zoom img').src = $('#gmain img').src; $('#zoom').classList.add('on'); };
+  $('#gmain img').onclick = () => { $('#zoom img').src = $('#gmain img').src; $('#zc').textContent = (gi + 1) + ' / ' + it.photos.length; $('#zoom').classList.add('on'); };
   m.dataset.id = id;
 }
-$('#zoom').onclick = () => $('#zoom').classList.remove('on');
+$('#zoom').onclick = e => { if (e.target.closest('.zp')) return gal(-1); if (e.target.closest('.zn')) return gal(1); $('#zoom').classList.remove('on'); };
+{ let zx = null; const z = $('#zoom'); z.ontouchstart = e => zx = e.touches[0].clientX; z.ontouchend = e => { if (zx == null) return; const dx = e.changedTouches[0].clientX - zx; if (Math.abs(dx) > 40) { e.preventDefault(); gal(dx < 0 ? 1 : -1); } zx = null; }; }
 window.gal = (d, k) => {
   const it = DB.items.find(i => i.id === +$('#gmain').dataset.id), n = it.photos.length;
   gi = k != null ? k : (gi + d + n) % n;
   const im = $('#gmain img'); im.style.opacity = 0;
   setTimeout(() => { im.src = img(it.photos[gi], 'full'); im.onload = () => im.style.transition = 'opacity .35s', im.style.opacity = 1; }, 120);
   $$('.thumbs img').forEach((t, j) => t.classList.toggle('on', j === gi));
+  if ($('#gcount')) $('#gcount').textContent = (gi + 1) + '/' + n;
+  if ($('#zoom.on')) { $('#zoom img').src = img(it.photos[gi], 'full'); $('#zc').textContent = (gi + 1) + ' / ' + n; }
+  $$('.thumbs img')[gi]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 };
 window.share = async id => {
   const it = DB.items.find(i => i.id === id), url = location.origin + location.pathname + '#sp' + id;
