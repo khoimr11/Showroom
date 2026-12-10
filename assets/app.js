@@ -272,7 +272,7 @@ function connectForm() {
     <ol class="muted" style="margin:12px 0 0 18px;line-height:1.7">
       <li>Mở <a style="color:var(--coral)" target="_blank" href="https://github.com/settings/personal-access-tokens/new">github.com/settings/personal-access-tokens/new</a></li>
       <li>Repository access: <b>Only select repositories → Showroom</b></li>
-      <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+      <li>Permissions → bấm <b>+ Add permissions</b> → tick <b>Contents</b> → đổi Access thành <b>Read and write</b></li>
       <li>Expiration: chọn 1 năm → Generate → dán token vào đây</li></ol>
     <div class="f"><input class="inp" id="tk" placeholder="github_pat_…"><button class="btn cta" id="tkGo">Kết nối</button><div id="tkMsg" class="muted"></div></div></div>`);
   $('#tkGo').onclick = async () => {
