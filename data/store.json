@@ -1,5 +1,5 @@
 {
- "updated": "",
+ "updated": "2026-12-10T08:18:59.520Z",
  "settings": {
   "address": "VHG Living Furniture Showroom – 210/22 Đường Số 11, P. Thủ Đức, TP.HCM",
   "maps": "https://maps.app.goo.gl/pzs1V3f8Jyy22FRdA",
@@ -25,7 +25,7 @@
     "000",
     "001"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -41,7 +41,7 @@
     "005",
     "003"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -59,7 +59,7 @@
     "006",
     "007"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -75,7 +75,7 @@
     "009",
     "011"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -91,7 +91,7 @@
     "046",
     "045"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -107,7 +107,7 @@
     "015",
     "017"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -124,7 +124,7 @@
     "020",
     "019"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -140,7 +140,7 @@
     "022",
     "023"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -156,7 +156,7 @@
     "025",
     "027"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -170,7 +170,7 @@
    "photos": [
     "028"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -190,7 +190,7 @@
     "032",
     "034"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -205,7 +205,7 @@
     "037",
     "036"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -223,7 +223,7 @@
     "040",
     "041"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -238,7 +238,7 @@
     "044",
     "043"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -254,7 +254,7 @@
     "047",
     "049"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -269,7 +269,7 @@
     "050",
     "051"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -284,7 +284,7 @@
     "053",
     "052"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -302,7 +302,7 @@
     "057",
     "054"
    ],
-   "price": 0,
+   "price": 300000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -320,7 +320,7 @@
     "062",
     "059"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -336,7 +336,7 @@
     "065",
     "064"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -353,7 +353,7 @@
     "067",
     "069"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -372,8 +372,8 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
-   "note": ""
+   "status": "sold",
+   "note": "Không bán do không đủ chức năng"
   },
   {
    "id": 23,
@@ -387,8 +387,8 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
-   "note": ""
+   "status": "sold",
+   "note": "Không bán do không đủ chức năng"
   },
   {
    "id": 24,
@@ -402,8 +402,8 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
-   "note": ""
+   "status": "sold",
+   "note": "Không bán do không đủ chức năng"
   },
   {
    "id": 25,
@@ -416,7 +416,7 @@
     "080",
     "079"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -434,7 +434,7 @@
     "084",
     "085"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -453,7 +453,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
+   "status": "sold",
    "note": ""
   },
   {
@@ -467,7 +467,7 @@
     "092",
     "090"
    ],
-   "price": 0,
+   "price": 1500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -486,7 +486,7 @@
     "096",
     "097"
    ],
-   "price": 0,
+   "price": 800000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -504,7 +504,7 @@
     "102",
     "103"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -522,7 +522,7 @@
     "107",
     "108"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -540,7 +540,7 @@
     "112",
     "114"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -561,7 +561,7 @@
     "120",
     "122"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -580,8 +580,8 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
-   "note": ""
+   "status": "sold",
+   "note": "Không bán do không đủ chức năng"
   },
   {
    "id": 35,
@@ -595,7 +595,7 @@
     "128",
     "129"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -613,7 +613,7 @@
     "132",
     "134"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -631,7 +631,7 @@
     "138",
     "139"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -648,7 +648,7 @@
     "143",
     "142"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -665,7 +665,7 @@
     "147",
     "146"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -687,7 +687,7 @@
     "156",
     "149"
    ],
-   "price": 0,
+   "price": 800000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -706,7 +706,7 @@
     "162",
     "163"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -722,7 +722,7 @@
     "165",
     "164"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -736,7 +736,7 @@
    "photos": [
     "167"
    ],
-   "price": 0,
+   "price": 800000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -757,7 +757,7 @@
     "173",
     "174"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -774,7 +774,7 @@
     "176",
     "178"
    ],
-   "price": 0,
+   "price": 1000000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -792,7 +792,7 @@
     "180",
     "182"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
@@ -814,8 +814,8 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "available",
-   "note": ""
+   "status": "sold",
+   "note": "Không bán"
   },
   {
    "id": 48,
@@ -832,7 +832,7 @@
     "195",
     "197"
    ],
-   "price": 0,
+   "price": 500000,
    "oldPrice": 0,
    "qty": 1,
    "status": "available",
