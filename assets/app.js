@@ -2,7 +2,8 @@
 const REPO = 'khoimr11/Showroom', BRANCH = 'main';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const CATS = [['all', 'Tất cả'], ['ghe', 'Ghế'], ['ban', 'Bàn'], ['tu', 'Tủ & kệ'], ['bo', 'Bộ sân vườn']];
-const ST = { available: 'Còn hàng', reserved: 'Đã có người giữ', sold: 'Đã bán' };
+const ST = { available: 'Còn hàng', reserved: 'Đã có người giữ', sold: 'Đã bán', hidden: 'Không bán (ẩn khỏi web)' };
+const VIS = () => DB.items.filter(i => i.status !== 'hidden' || document.body.classList.contains('admin'));
 const fixSt = () => DB.items.forEach(i => { if (i.qty === 0 && i.status === 'available') i.status = 'sold'; });
 const vnd = n => (+n || 0).toLocaleString('vi-VN') + '₫';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +45,7 @@ function heroWords() {
     });
   };
   wrap(t); $$('.grad', t).forEach(g => { if (g.classList.contains('w')) return; g.classList.remove('grad'); });
-  $('#sCount').textContent = DB.items.length;
+  $('#sCount').textContent = DB.items.filter(i => i.status !== 'hidden').length;
   $('#sAvail').textContent = DB.items.filter(i => i.status === 'available').length;
 }
 function marquee() {
@@ -77,7 +78,7 @@ const style = document.createElement('style'); style.textContent = '.nav.dark{ba
 
 /* ---------------- catalog ---------------- */
 function chips() {
-  $('#chips').innerHTML = CATS.map(([k, v]) => `<button class="chip ${k === cat ? 'on' : ''}" data-c="${k}">${v}<small>${k === 'all' ? DB.items.length : DB.items.filter(i => i.cat === k).length}</small></button>`).join('');
+  $('#chips').innerHTML = CATS.map(([k, v]) => `<button class="chip ${k === cat ? 'on' : ''}" data-c="${k}">${v}<small>${k === 'all' ? VIS().length : VIS().filter(i => i.cat === k).length}</small></button>`).join('');
   $$('#chips .chip').forEach(b => b.onclick = () => { cat = b.dataset.c; chips(); renderGrid(); });
 }
 $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); renderGrid(); };
@@ -85,21 +86,22 @@ $('#sort').onchange = e => { sort = e.target.value; renderGrid(); };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
 function priceHtml(it, cls = 'price') {
   if (it.status === 'sold') return `<span class="${cls} soldtxt">Đã bán · Hết hàng</span>`;
+  if (it.status === 'hidden') return `<span class="${cls} soldtxt">Không bán</span>`;
   if (!it.price) return `<span class="${cls} ask">Liên hệ giá</span>`;
   const off = it.oldPrice > it.price ? Math.round((1 - it.price / it.oldPrice) * 100) : 0;
   return `<div>${off ? `<div><span class="old">${vnd(it.oldPrice)}</span><span class="off">-${off}%</span></div>` : ''}<div class="${cls}">${vnd(it.price)}</div></div>`;
 }
 function renderGrid() {
-  let xs = DB.items.filter(i => (cat === 'all' || i.cat === cat) && (!q || norm(i.name + ' ' + i.sub + ' #' + i.id).includes(norm(q))));
+  let xs = VIS().filter(i => (cat === 'all' || i.cat === cat) && (!q || norm(i.name + ' ' + i.sub + ' #' + i.id).includes(norm(q))));
   const pr = i => i.price || 1e12, rank = { available: 0, reserved: 1, sold: 2 };
-  xs.sort((a, b) => rank[a.status] - rank[b.status] || a.id - b.id);
+  xs.sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || a.id - b.id);
   if (sort === 'asc') xs.sort((a, b) => pr(a) - pr(b));
   if (sort === 'desc') xs.sort((a, b) => (b.price || 0) - (a.price || 0));
   $('#grid').innerHTML = xs.length ? xs.map((it, k) => `
     <article class="card glass reveal ${it.status}" data-id="${it.id}" style="transition-delay:${(k % 4) * 60}ms">
       <div class="ph"><img loading="lazy" src="${img(it.photos[0])}" alt="${esc(it.name)}">
         <span class="no glass">#${String(it.id).padStart(2, '0')}</span>
-        ${it.status === 'reserved' ? `<span class="st reserved">${ST.reserved}</span>` : ''}${it.status === 'sold' ? '<span class="soldmark">ĐÃ BÁN</span>' : ''}
+        ${it.status === 'reserved' ? `<span class="st reserved">${ST.reserved}</span>` : ''}${it.status === 'sold' ? '<span class="soldmark">ĐÃ BÁN</span>' : ''}${it.status === 'hidden' ? '<span class="soldmark" style="font-size:18px;letter-spacing:.06em">ĐANG ẨN KHỎI WEB</span>' : ''}
         <span class="cnt glass">${it.photos.length} ảnh</span></div>
       <div class="info"><h3>${esc(it.name)}</h3><div class="s">${esc(it.sub)}</div>
         <div class="price-row">${priceHtml(it)}
@@ -139,7 +141,7 @@ function openProduct(id) {
       </div>
       <div class="pickup"><b>Nhận hàng tại showroom</b><br>${esc(s.address)}<br>Thanh toán: ${esc(s.payment)}<br>Hỗ trợ đặt hàng: <a href="tel:${s.orderContact.phone}" style="font-weight:600">${esc(s.orderContact.name)} · ${fmtPhone(s.orderContact.phone)}</a></div>
     </div></div>
-    ${(() => { const sim = DB.items.filter(x => x.cat === it.cat && x.id !== it.id && x.status !== 'sold').slice(0, 6); return sim.length ? `<div class="sim"><h4>Cùng nhóm ${CATS.find(c => c[0] === it.cat)[1].toLowerCase()}</h4><div class="simrow">${sim.map(x => `<button class="simc" onclick="openProduct(${x.id})"><img loading="lazy" src="${img(x.photos[0])}" alt=""><span>${esc(x.name)}</span><b>${x.price ? vnd(x.price) : 'Liên hệ giá'}</b></button>`).join('')}</div></div>` : ''; })()}`);
+    ${(() => { const sim = DB.items.filter(x => x.cat === it.cat && x.id !== it.id && x.status !== 'sold' && x.status !== 'hidden').slice(0, 6); return sim.length ? `<div class="sim"><h4>Cùng nhóm ${CATS.find(c => c[0] === it.cat)[1].toLowerCase()}</h4><div class="simrow">${sim.map(x => `<button class="simc" onclick="openProduct(${x.id})"><img loading="lazy" src="${img(x.photos[0])}" alt=""><span>${esc(x.name)}</span><b>${x.price ? vnd(x.price) : 'Liên hệ giá'}</b></button>`).join('')}</div></div>` : ''; })()}`);
   $('#sheet').scrollTop = 0;
   pushOv('#sp' + id);
   const m = $('#gmain'); let x0 = null;
@@ -286,8 +288,8 @@ function connectForm() {
   };
 }
 async function freshAdminData() { try { DB = await gh(`contents/data/store.json?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' }); fixSt(); chips(); renderGrid(); renderInfo(); renderList(); } catch (e) { } }
-function enterAdmin() { freshAdminData(); sessionStorage.setItem('sr_tok', S.token); document.body.classList.add('admin'); closeAll(); toast('Đã vào chế độ quản trị'); }
-$('#aOut').onclick = () => { if (S.dirty.size && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return; sessionStorage.removeItem('sr_tok'); S.token = null; document.body.classList.remove('admin'); toast('Đã đăng xuất'); };
+function enterAdmin() { freshAdminData(); setTimeout(() => { chips(); renderGrid(); }, 0); sessionStorage.setItem('sr_tok', S.token); document.body.classList.add('admin'); closeAll(); toast('Đã vào chế độ quản trị'); }
+$('#aOut').onclick = () => { if (S.dirty.size && !confirm('Có thay đổi chưa lưu. Vẫn đăng xuất?')) return; sessionStorage.removeItem('sr_tok'); S.token = null; document.body.classList.remove('admin'); chips(); renderGrid(); toast('Đã đăng xuất'); };
 
 /* price table */
 const digits = v => +String(v).replace(/\D/g, '') || 0;
@@ -369,7 +371,7 @@ function dl(blob, name) { const a = document.createElement('a'); a.href = URL.cr
 
 /* PDF catalog */
 $('#aPdf').onclick = async () => {
-  const s = DB.settings, items = DB.items.filter(i => i.status !== 'sold');
+  const s = DB.settings, items = DB.items.filter(i => i.status !== 'sold' && i.status !== 'hidden');
   const card = it => `<div class="pitem"><div class="im"><img src="${img(it.photos[0], 'full')}"></div>
     <div class="ths">${it.photos.slice(1, 5).map(p => `<img src="${img(p)}">`).join('')}</div>
     <h3>#${String(it.id).padStart(2, '0')} · ${esc(it.name)}</h3><div class="s">${esc(it.sub)}${it.note ? ' · ' + esc(it.note) : ''}</div>
@@ -431,7 +433,7 @@ $('#aImgs').onclick = async () => {
   if (!window.JSZip) return toast('Đang tải thư viện, thử lại sau vài giây');
   if (!$('#canvasFonts')) { const l = document.createElement('link'); l.id = 'canvasFonts'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Montserrat:wght@500;600;700;800;900&display=swap&subset=vietnamese'; document.head.append(l); await new Promise(r => { l.onload = r; setTimeout(r, 4000); }); }
   await Promise.all(['800 25px Montserrat', '900 40px Montserrat', '500 20px Montserrat', '700 20px Lora'].map(f => document.fonts.load(f)));
-  const logo = await loadImg('assets/logo.png'), zip = new JSZip(), items = DB.items.filter(i => i.status !== 'sold');
+  const logo = await loadImg('assets/logo.png'), zip = new JSZip(), items = DB.items.filter(i => i.status !== 'sold' && i.status !== 'hidden');
   for (let k = 0; k < items.length; k++) { toast(`Đang tạo ảnh ${k + 1}/${items.length}…`); zip.file(`${String(items[k].id).padStart(2, '0')} - ${slug(items[k].name)}.jpg`, await postImage(items[k], logo)); }
   dl(await zip.generateAsync({ type: 'blob' }), 'Anh dang ban thanh ly.zip'); toast('Đã tải ảnh đăng bài ✓');
 };

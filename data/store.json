@@ -372,7 +372,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "sold",
+   "status": "hidden",
    "note": "Không bán do không đủ chức năng"
   },
   {
@@ -387,7 +387,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "sold",
+   "status": "hidden",
    "note": "Không bán do không đủ chức năng"
   },
   {
@@ -402,7 +402,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "sold",
+   "status": "hidden",
    "note": "Không bán do không đủ chức năng"
   },
   {
@@ -580,7 +580,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "sold",
+   "status": "hidden",
    "note": "Không bán do không đủ chức năng"
   },
   {
@@ -814,7 +814,7 @@
    "price": 0,
    "oldPrice": 0,
    "qty": 1,
-   "status": "sold",
+   "status": "hidden",
    "note": "Không bán"
   },
   {

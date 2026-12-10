@@ -457,3 +457,4 @@ body.admin .chatdock{bottom:90px}
 .mapbtn:hover .tip{opacity:1;transform:none}
 .chatdock.on .mapbtn{display:none}
 @media(max-width:760px){.mapbtn{width:46px;height:46px;margin-right:4px}.mapbtn .tip{display:none}}
+.card.hidden .ph img{filter:grayscale(1) opacity(.5)}.card.hidden h3{color:var(--ink2)}
