@@ -371,17 +371,12 @@ function dl(blob, name) { const a = document.createElement('a'); a.href = URL.cr
 
 /* PDF catalog */
 $('#aPdf').onclick = async () => {
-  const s = DB.settings, items = DB.items.filter(i => i.status !== 'sold' && i.status !== 'hidden');
-  const card = it => `<div class="pitem"><div class="im"><img src="${img(it.photos[0], 'full')}"></div>
-    <div class="ths">${it.photos.slice(1, 5).map(p => `<img src="${img(p)}">`).join('')}</div>
-    <h3>#${String(it.id).padStart(2, '0')} · ${esc(it.name)}</h3><div class="s">${esc(it.sub)}${it.note ? ' · ' + esc(it.note) : ''}</div>
-    <div class="pp"><span>${ST[it.status]} · SL ${it.qty}${it.oldPrice ? ` · <s>${vnd(it.oldPrice)}</s>` : ''}</span><b>${it.price ? vnd(it.price) : 'Liên hệ'}</b></div></div>`;
-  const pages = []; for (let i = 0; i < items.length; i += 4) pages.push(`<div class="ppage">${items.slice(i, i + 4).map(card).join('')}</div>`);
-  $('#print').innerHTML = `<div class="pcover"><img class="lg" src="assets/logo.png"><h1>Thanh lý<br>hàng trưng bày</h1>
-    <p>${items.length} sản phẩm · cập nhật ${new Date().toLocaleDateString('vi-VN')}<br>Nhận hàng tại: ${esc(s.address)}<br>Thanh toán: ${esc(s.payment)} – ${esc(s.payContact.name)} ${fmtPhone(s.payContact.phone)}<br>Hỗ trợ đặt hàng: ${esc(s.orderContact.name)} ${fmtPhone(s.orderContact.phone)}<br>${location.origin + location.pathname}</p></div>` + pages.join('');
-  toast('Đang chuẩn bị PDF…');
-  await Promise.all($$('#print img').map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
-  setTimeout(() => window.print(), 200);
+  const b = $('#aPdf'); if (b.disabled) return; b.disabled = true; b.textContent = 'Đang tạo catalog…';
+  try {
+    if (!window.buildCatalog) await new Promise((r, x) => { const s = document.createElement('script'); s.src = 'assets/catalog.js?v=1'; s.onload = r; s.onerror = x; document.head.append(s); });
+    await window.buildCatalog(DB, toast);
+  } catch (e) { toast('Tạo catalog lỗi: ' + (e.message || e)); }
+  b.disabled = false; b.textContent = 'Xuất PDF catalog';
 };
 
 /* Post images (canvas, no crop) */
