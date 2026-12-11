@@ -373,7 +373,7 @@ function dl(blob, name) { const a = document.createElement('a'); a.href = URL.cr
 $('#aPdf').onclick = async () => {
   const b = $('#aPdf'); if (b.disabled) return; b.disabled = true; b.textContent = 'Đang tạo catalog…';
   try {
-    if (!window.buildCatalog) await new Promise((r, x) => { const s = document.createElement('script'); s.src = 'assets/catalog.js?v=1'; s.onload = r; s.onerror = x; document.head.append(s); });
+    if (!window.buildCatalog) await new Promise((r, x) => { const s = document.createElement('script'); s.src = 'assets/catalog.js?v=2'; s.onload = r; s.onerror = x; document.head.append(s); });
     await window.buildCatalog(DB, toast);
   } catch (e) { toast('Tạo catalog lỗi: ' + (e.message || e)); }
   b.disabled = false; b.textContent = 'Xuất PDF catalog';

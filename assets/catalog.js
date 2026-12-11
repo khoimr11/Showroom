@@ -3,7 +3,7 @@
   const PW = 1240, PH = 1754; // A4 @150dpi
   const C = { s1: '#e6ebe1', s2: '#c7cdbe', s3: '#a8b69a', s4: '#8da282', s5: '#6f8a6b', s6: '#587056', s7: '#435845', s8: '#354734', s9: '#2a382c', s10: '#1e2a20', gold: '#d9bf86', white: '#fbfcf9' };
   const H = 'Montserrat', B = 'Inter';
-  const URL_SITE = location.origin + location.pathname;
+  const URL_SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://khoimr11.github.io/Showroom/';
   const CATN = { ghe: 'Ghế', ban: 'Bàn', tu: 'Tủ & kệ', bo: 'Bộ sân vườn' };
   const CATD = { ghe: 'Ghế ăn, ghế bar, ghế bập bênh, ghế bành', ban: 'Bàn ăn, bàn console, bàn trà, bàn cạnh', tu: 'Tủ ngăn kéo, tủ đầu giường, tủ buffet, kệ', bo: 'Bộ bàn ghế ban công & sân vườn' };
   const pad = n => String(n).padStart(2, '0');
